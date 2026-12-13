@@ -1,6 +1,6 @@
-# BDChildFER-DeepLearning-XAI
-# Facial Expression Recognition for Bangladeshi Children
-# A website that predicts the facial expression in a photo and shows which parts of the face the model used to decide. It accompanies the final year design project Hybrid Deep Learning and Explainable AI for Facial Expression Recognition in Bangladeshi Children: A Comparative Study on the BDChildFER Benchmark, Department of Computer Science and Engineering, Daffodil International University (December 2026).
+## BDChildFER-DeepLearning-XAI
+##Facial Expression Recognition for Bangladeshi Children
+##A website that predicts the facial expression in a photo and shows which parts of the face the model used to decide. It accompanies the final year design project Hybrid Deep Learning and Explainable AI for Facial Expression Recognition in Bangladeshi Children: A Comparative Study on the BDChildFER Benchmark, Department of Computer Science and Engineering, Daffodil International University (December 2026).
 
 # Live site: https://child-fer-xai.vercel.app
 
