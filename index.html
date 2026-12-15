@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Facial Expression Recognition for Bangladeshi Children</title>
+<meta name="description" content="Upload a face photo to see the predicted facial expression and the face areas the model used. Photos are processed on your device and never uploaded.">
+<meta name="theme-color" content="#006A4E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Facial Expression Recognition for Bangladeshi Children">
+<meta property="og:description" content="Upload a face photo to see the predicted expression and the face areas the model used. Photos stay on your device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="lib/opencv.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<noscript><p style="margin:0;padding:1rem;background:#FBF3E4;color:#7A4A00">This page needs JavaScript to analyse photos. Please turn it on and reload.</p></noscript>
+<a class="skip" href="#analyse">Skip to the analysis</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <svg class="mesh" viewBox="0 0 260 200" aria-hidden="true" focusable="false"><g class="m-lines"><path pathLength="1" style="--d:0.25s" d="M52 80 L56 112 L68 140 L88 162 L112 176 L130 180 L148 176 L172 162 L192 140 L204 112 L208 80"/><path pathLength="1" style="--d:0.37s" d="M74 70 L88 62 L104 62 L118 68"/><path pathLength="1" style="--d:0.49s" d="M142 68 L156 62 L172 62 L186 70"/><path pathLength="1" style="--d:0.61s" d="M82 88 L94 82 L108 84 L116 91 L104 96 L90 95 Z"/><path pathLength="1" style="--d:0.73s" d="M170 95 L156 96 L144 91 L152 84 L166 82 L178 88 Z"/><path pathLength="1" style="--d:0.85s" d="M130 88 L130 112 L120 123 L130 127 L140 123"/><path pathLength="1" style="--d:0.97s" d="M104 146 L116 140 L130 142 L144 140 L156 146 L144 154 L130 157 L116 154 Z"/></g><g class="m-dots"><circle style="--d:0.35s" cx="52" cy="80" r="2"/><circle style="--d:0.38s" cx="56" cy="112" r="2"/><circle style="--d:0.41s" cx="68" cy="140" r="2"/><circle style="--d:0.44s" cx="88" cy="162" r="2"/><circle style="--d:0.47s" cx="112" cy="176" r="2"/><circle style="--d:0.50s" cx="130" cy="180" r="2"/><circle style="--d:0.53s" cx="148" cy="176" r="2"/><circle style="--d:0.56s" cx="172" cy="162" r="2"/><circle style="--d:0.59s" cx="192" cy="140" r="2"/><circle style="--d:0.62s" cx="204" cy="112" r="2"/><circle style="--d:0.65s" cx="208" cy="80" r="2"/><circle style="--d:0.47s" cx="74" cy="70" r="2"/><circle style="--d:0.50s" cx="88" cy="62" r="2"/><circle style="--d:0.53s" cx="104" cy="62" r="2"/><circle style="--d:0.56s" cx="118" cy="68" r="2"/><circle style="--d:0.59s" cx="142" cy="68" r="2"/><circle style="--d:0.62s" cx="156" cy="62" r="2"/><circle style="--d:0.65s" cx="172" cy="62" r="2"/><circle style="--d:0.68s" cx="186" cy="70" r="2"/><circle style="--d:0.71s" cx="82" cy="88" r="2"/><circle style="--d:0.74s" cx="94" cy="82" r="2"/><circle style="--d:0.77s" cx="108" cy="84" r="2"/><circle style="--d:0.80s" cx="116" cy="91" r="2"/><circle style="--d:0.83s" cx="104" cy="96" r="2"/><circle style="--d:0.86s" cx="90" cy="95" r="2"/><circle style="--d:0.83s" cx="170" cy="95" r="2"/><circle style="--d:0.86s" cx="156" cy="96" r="2"/><circle style="--d:0.89s" cx="144" cy="91" r="2"/><circle style="--d:0.92s" cx="152" cy="84" r="2"/><circle style="--d:0.95s" cx="166" cy="82" r="2"/><circle style="--d:0.98s" cx="178" cy="88" r="2"/><circle style="--d:0.95s" cx="130" cy="88" r="2"/><circle style="--d:0.98s" cx="130" cy="112" r="2"/><circle style="--d:1.01s" cx="120" cy="123" r="2"/><circle style="--d:1.04s" cx="130" cy="127" r="2"/><circle style="--d:1.07s" cx="140" cy="123" r="2"/><circle style="--d:1.07s" cx="104" cy="146" r="2"/><circle style="--d:1.10s" cx="116" cy="140" r="2"/><circle style="--d:1.13s" cx="130" cy="142" r="2"/><circle style="--d:1.16s" cx="144" cy="140" r="2"/><circle style="--d:1.19s" cx="156" cy="146" r="2"/><circle style="--d:1.22s" cx="144" cy="154" r="2"/><circle style="--d:1.25s" cx="130" cy="157" r="2"/><circle style="--d:1.28s" cx="116" cy="154" r="2"/></g><g class="m-key"><circle class="k" style="--d:1.3s" cx="99" cy="89" r="4.2"/><circle class="k" style="--d:1.4s" cx="161" cy="89" r="4.2"/><circle class="k" style="--d:1.5s" cx="130" cy="127" r="4.2"/><circle class="k" style="--d:1.6s" cx="104" cy="146" r="4.2"/><circle class="k" style="--d:1.7s" cx="156" cy="146" r="4.2"/></g></svg>
+    <div class="brand">
+      <p class="org">Department of Computer Science and Engineering, Daffodil International University</p>
+      <h1>Facial Expression Recognition for Bangladeshi Children</h1>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#analyse">Analyse</a>
+      <a href="#method">Method</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<div class="minibar" id="minibar" aria-hidden="true">
+  <div class="wrap minibar-inner">
+    <a class="mini-title" href="#top" tabindex="-1">Facial Expression Recognition</a>
+    <nav class="mini-nav" aria-label="Sections">
+      <a href="#analyse" tabindex="-1">Analyse</a><a href="#method" tabindex="-1">Method</a><a href="#about" tabindex="-1">About</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <section id="analyse" class="wrap analyse" aria-labelledby="analyse-title">
+    <div class="intro">
+      <h2 id="analyse-title" class="visually-hidden">Analyse a photo</h2>
+      <p class="lead">Add a photo of a face. The model predicts one of eight expressions and shows which parts of the face it used to decide.</p>
+      <p class="privacy">Your photo is processed on this device and is never uploaded.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="input-col">
+        <div id="loading" class="loading" role="status" aria-live="polite">
+          <p class="loading-title">Getting the page ready</p>
+          <ol class="load-steps">
+            <li id="ls1">Image tools</li>
+            <li id="ls2">Face finder</li>
+            <li id="ls3">Expression models <span id="lspct"></span></li>
+          </ol>
+          <div class="progress" aria-hidden="true"><div id="loadbar"></div></div>
+          <p class="hint">About 45 MB on the first visit. Your browser keeps the files, so the next visit opens quickly.</p>
+          <p id="loadmsg" class="load-error"></p>
+        </div>
+
+        <div id="ready" hidden>
+          <p id="devnote" class="hint" hidden></p>
+          <label id="drop" class="drop">
+            <input id="file" type="file" accept="image/*">
+            <span class="drop-action">Choose a photo</span>
+            <span class="drop-hint">or drag one here. On a phone you can take a new photo.</span>
+          </label>
+          <div class="status-row"><p id="status" class="status" role="status" aria-live="polite"></p><button id="clearbtn" class="linkbtn" type="button" hidden>Remove photo</button></div>
+          <figure class="photo" id="photocard" hidden>
+            <canvas id="photo" aria-label="Your photo with the detected faces marked"></canvas>
+          </figure>
+          <div id="facesel" class="facesel" role="group" aria-label="Choose a face" hidden></div>
+        </div>
+      </div>
+
+      <div class="result-col">
+        <div id="empty" class="empty">
+          <svg class="flow" viewBox="5 18 663 148" role="img" aria-labelledby="flow-t">
+            <title id="flow-t">From photo to result: find the face, align it, predict the expression, show the heatmap</title>
+            <g fill="none" stroke="#1A2421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(6 0)"><rect x="0" y="20" width="120" height="120" rx="8" stroke="#CBD5D1"/>
+                <g transform="rotate(-12 60 80)"><ellipse cx="60" cy="80" rx="30" ry="38"/><path d="M44 96q14 12 30 3"/><g fill="#006A4E" stroke="#fff" stroke-width="1.5"><circle cx="48" cy="72" r="4"/><circle cx="72" cy="72" r="4"/><circle cx="60" cy="86" r="4"/><circle cx="46" cy="98" r="4"/><circle cx="74" cy="98" r="4"/></g></g>
+                <rect x="14" y="32" width="92" height="96" stroke="#006A4E" stroke-dasharray="5 4"/></g>
+              <path d="M142 80h26m-8-7l8 7-8 7" stroke="#9DAFA8"/>
+              <g transform="translate(186 0)"><rect x="0" y="20" width="120" height="120" rx="8" stroke="#CBD5D1"/><ellipse cx="60" cy="80" rx="31" ry="40"/><path d="M43 97q17 13 34 0"/><g fill="#006A4E" stroke="#fff" stroke-width="1.5"><circle cx="48" cy="72" r="4"/><circle cx="72" cy="72" r="4"/><circle cx="60" cy="86" r="4"/><circle cx="46" cy="98" r="4"/><circle cx="74" cy="98" r="4"/></g></g>
+              <path d="M322 80h26m-8-7l8 7-8 7" stroke="#9DAFA8"/>
+              <g transform="translate(366 0)"><rect x="0" y="20" width="120" height="120" rx="8" stroke="#CBD5D1"/><ellipse cx="60" cy="80" rx="31" ry="40"/>
+                <ellipse cx="60" cy="100" rx="30" ry="18" fill="url(#hot)" stroke="none"/><ellipse cx="60" cy="70" rx="26" ry="12" fill="url(#hot)" stroke="none" opacity=".7"/>
+                <path d="M43 99q17 13 34 0"/><circle cx="48" cy="72" r="3" fill="#1A2421" stroke="none"/><circle cx="72" cy="72" r="3" fill="#1A2421" stroke="none"/></g>
+              <path d="M502 80h26m-8-7l8 7-8 7" stroke="#9DAFA8"/>
+              <g transform="translate(546 0)"><rect x="0" y="20" width="120" height="120" rx="8" stroke="#CBD5D1"/>
+                <text x="60" y="76" text-anchor="middle" font-family="Plex Serif, Georgia, serif" font-size="16" fill="#004D39" stroke="none">Happiness</text>
+                <rect x="20" y="90" width="80" height="8" rx="4" fill="#EEF2F0" stroke="none"/><rect x="20" y="90" width="66" height="8" rx="4" fill="#006A4E" stroke="none"/></g>
+            </g>
+            <defs><radialGradient id="hot"><stop offset="0" stop-color="#ff2a00" stop-opacity=".85"/><stop offset=".5" stop-color="#ffd000" stop-opacity=".55"/><stop offset="1" stop-color="#00a0ff" stop-opacity="0"/></radialGradient></defs>
+            <g font-family="Plex Sans, system-ui, sans-serif" font-size="14" fill="#4A5753" text-anchor="middle">
+              <text x="66" y="162">Find the face</text><text x="246" y="162">Align and crop</text><text x="426" y="162">Heatmap</text><text x="606" y="162">Result</text>
+            </g>
+          </svg>
+          <h3>What you will see</h3>
+          <ul>
+            <li>The most likely expression and how confident the model is.</li>
+            <li>A heatmap of the face areas that influenced the result.</li>
+            <li>A short check of whether the heatmap can be trusted.</li>
+          </ul>
+          <p class="hint">Works best with a clear, front-facing photo in good light.</p>
+        </div>
+
+        <div id="results" hidden>
+          <div id="verdict" class="verdict"></div>
+          <div class="result-body">
+            <div class="pair">
+              <figure><canvas id="cmpbase"></canvas><figcaption>Your face</figcaption></figure>
+              <figure><canvas id="cmpheat"></canvas><figcaption id="cmpcap">Heatmap</figcaption></figure>
+            </div>
+            <div class="all">
+              <h3 class="minor">All expressions</h3>
+              <div id="bars" class="bars"></div>
+            </div>
+          </div>
+          <div id="notes"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="details" hidden>
+      <section class="block" aria-labelledby="xai-title">
+        <div class="block-head">
+          <h2 id="xai-title">Where the model looked</h2>
+          <div class="controls">
+            <label>Show areas for <select id="explaincls"></select></label>
+            <label class="range">Overlay <input id="alpha" type="range" min="0.2" max="0.8" step="0.05" value="0.45" aria-label="Heatmap overlay strength"></label>
+          </div>
+        </div>
+        <div class="xai-grid">
+          <figure><canvas id="cin"></canvas><figcaption>Face as the model sees it</figcaption></figure>
+          <figure><canvas id="cov"></canvas><figcaption>Heatmap on the face</figcaption></figure>
+          <figure><canvas id="chm"></canvas><figcaption>Heatmap alone</figcaption></figure>
+        </div>
+        <div class="legend" aria-hidden="true"><span>Less influence</span><span class="ramp"></span><span>More influence</span></div>
+        <div class="xai-lower">
+          <div>
+            <div id="xaitext" class="prose"></div>
+            <h3 class="minor">Share of the heatmap by face area</h3>
+            <div id="regions" class="bars compact"></div>
+          </div>
+          <figure class="whole"><canvas id="cphoto"></canvas><figcaption>Heatmap placed back on your photo</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="check-title">
+        <h2 id="check-title">Can the heatmap be trusted?</h2>
+        <p class="prose narrow">If the heatmap is right, covering the highlighted areas should lower the model's confidence faster than covering random areas. The check covers the face step by step in both orders and compares the results. It takes about a minute, longer on a phone.</p>
+        <button id="faithbtn" class="btn">Run the check</button>
+        <progress id="faithprog" value="0" max="1" hidden></progress>
+        <canvas id="faithplot" hidden></canvas>
+        <div id="faithout" class="prose" aria-live="polite"></div>
+      </section>
+
+      <section class="block" aria-labelledby="steps-title">
+        <h2 id="steps-title">How the photo was prepared</h2>
+        <ol class="steps">
+          <li><canvas id="p1"></canvas><span>Face and five landmarks found</span></li>
+          <li><canvas id="p2"></canvas><span>Face turned upright and cropped</span></li>
+          <li><canvas id="p3"></canvas><span>Resized to 224 × 224 pixels</span></li>
+          <li><canvas id="p4"></canvas><span>Contrast evened out (CLAHE)</span></li>
+        </ol>
+      </section>
+
+      <div class="save">
+        <button id="reportbtn" class="btn btn-quiet">Save result as image</button>
+        <span class="hint">The image is created on your device.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="band" aria-labelledby="method-title">
+    <div class="wrap">
+      <h2 id="method-title">Method</h2>
+      <div class="method-grid">
+        <div class="prose">
+          <h3>Data</h3>
+          <p>The models were trained on 1,543 photos of 187 boys aged 8 to 12 from schools and madrasas in Lakshmipur, Bangladesh. Each child posed eight expressions: anger, contempt, disgust, fear, happiness, neutral, sadness and surprise. No training photos are stored on this website.</p>
+          <h3>Models</h3>
+          <p>Each face is detected, aligned and cropped, and its contrast is evened out. Three DenseNet121 networks, trained with different random seeds, each give a prediction. The page shows their average.</p>
+          <h3>Heatmaps</h3>
+          <p>Grad-CAM++ shows which parts of the face raised the score for an expression. It is computed on the last layer of each network and averaged over the three models. In the thesis, plain Grad-CAM was also used as a baseline. A heatmap shows where the model looked, not why; the check above tests whether the highlighted areas really matter.</p>
+        </div>
+        <div class="prose">
+          <h3>Accuracy on new children</h3>
+          <p>Measured on 37 children (304 photos) who were not used for training or tuning.</p>
+          <div id="abouttable"></div>
+          <h3>Limits</h3>
+          <p>The expressions were posed, and all children were boys from one district. Accuracy may be lower for girls, other ages, other regions, natural expressions, side views or poor light. This tool is for research and teaching. It must not be used to judge a child's feelings or for any medical or psychological decision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap about" aria-labelledby="about-title">
+    <h2 id="about-title">About the project</h2>
+    <div class="project">
+      <p class="project-title">Hybrid Deep Learning and Explainable AI for Facial Expression Recognition in Bangladeshi Children: A Comparative Study on the BDChildFER Benchmark</p>
+      <p>Final year design project for the degree of B.Sc. in Computer Science and Engineering, Department of Computer Science and Engineering, Faculty of Science and Information Technology, Daffodil International University, Dhaka. December 2026.</p>
+    </div>
+
+    <h3 class="group">People</h3>
+    <div class="people">
+      <article class="person">
+        <h4>Sourav Halder</h4>
+        <p class="role">Researcher</p>
+        <p>B.Sc. in Computer Science and Engineering, Daffodil International University</p>
+        <ul class="links">
+          <li><a href="mailto:souravhalder.ac@gmail.com">souravhalder.ac@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/its-sourav/" rel="noopener" target="_blank">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=0zWgpkUAAAAJ&amp;hl=en" rel="noopener" target="_blank">Google Scholar</a></li>
+        </ul>
+      </article>
+      <article class="person">
+        <h4>Md. Imtiaz Hossen</h4>
+        <p class="role">Researcher</p>
+        <p>B.Sc. in Computer Science and Engineering, Daffodil International University</p>
+        <ul class="links">
+          <li><a href="mailto:imtiazhossen2237@gmail.com">imtiazhossen2237@gmail.com</a></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="people people-next">
+      <article class="person">
+        <h4>Md. Jakaria Zobair</h4>
+        <p class="role">Supervisor</p>
+        <p>Lecturer (Senior Scale), Department of Computer Science and Engineering, Daffodil International University</p>
+        <dl class="facts">
+          <div><dt>Research interests</dt><dd>Machine learning, deep learning, medical imaging, computer vision</dd></div>
+          <div><dt>Education</dt><dd>M.Sc. in Computer Science and Engineering, East West University; B.Sc. in Computer Science and Engineering, Hajee Mohammad Danesh Science and Technology University</dd></div>
+        </dl>
+        <ul class="links">
+          <li><a href="mailto:zobair.cse@diu.edu.bd">zobair.cse@diu.edu.bd</a></li>
+          <li><a href="https://faculty.daffodilvarsity.edu.bd/profile/cse/jakaria.html" rel="noopener" target="_blank">Faculty profile</a></li>
+        </ul>
+      </article>
+      <article class="person">
+        <h4>Mr. Tanvirul Islam</h4>
+        <p class="role">Co-supervisor</p>
+        <p>Lecturer (Senior Scale), Department of Computer Science and Engineering, Daffodil International University</p>
+        <dl class="facts">
+          <div><dt>Research interests</dt><dd>Natural language processing, machine learning, deep learning, image processing</dd></div>
+          <div><dt>Education</dt><dd>M.Sc. and B.Sc. in Computer Science and Engineering, Daffodil International University</dd></div>
+        </dl>
+        <ul class="links">
+          <li><a href="mailto:tanvirulislam.cse@diu.edu.bd">tanvirulislam.cse@diu.edu.bd</a></li>
+          <li><a href="https://faculty.daffodilvarsity.edu.bd/profile/cse/tanvirulcse.html" rel="noopener" target="_blank">Faculty profile</a></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="contact" id="contact">
+      <h3>Contact</h3>
+      <p>For questions about this project, the data or the website, write to <a href="mailto:souravhalder.ac@gmail.com">Sourav Halder</a> or <a href="mailto:imtiazhossen2237@gmail.com">Md. Imtiaz Hossen</a>. The photos used to train the models are not shared, to protect the children who took part.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="foot-title">Facial Expression Recognition for Bangladeshi Children</p>
+      <p>Final year design project, Department of Computer Science and Engineering, Daffodil International University, 2026.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#analyse">Analyse a photo</a>
+      <a href="#method">Method and limits</a>
+      <a href="#about">People and contact</a>
+      <a href="https://github.com/souravhayan/child-fer-xai" rel="noopener" target="_blank">Source code on GitHub</a>
+    </nav>
+    <p class="hint foot-note">Photos are processed on your device and never uploaded. Built with OpenCV, MediaPipe and ONNX Runtime.</p>
+  </div>
+</footer>
+</body>
+</html>
