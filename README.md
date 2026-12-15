@@ -80,7 +80,7 @@ THIRD_PARTY.md                  licences of the bundled software and fonts
 
 ## People
 
-**Researchers:** Md. Imtiaz Hossen ([email](mailto:imtiazhossen2237@gmail.com)),[LinkdedIn](https://www.linkedin.com/in/imtiaz-hossen37/) , Sourav Halder ([email](mailto:souravhalder.ac@gmail.com), [LinkedIn](https://www.linkedin.com/in/its-sourav/), Department of Computer Science and Engineering, Daffodil International University.
+**Researchers:** Md. Imtiaz Hossen ([email](mailto:imtiazhossen2237@gmail.com)),[LinkdedIn](https://www.linkedin.com/in/imtiaz-hossen37/) , Sourav Halder ([email])(mailto:souravhalder.ac@gmail.com), [LinkedIn](https://www.linkedin.com/in/its-sourav/), Department of Computer Science and Engineering, Daffodil International University.
 
 **Supervisor:** Md. Jakaria Zobair, Lecturer (Senior Scale), Department of CSE, Daffodil International University ([faculty profile](https://faculty.daffodilvarsity.edu.bd/profile/cse/jakaria.html)).
 
